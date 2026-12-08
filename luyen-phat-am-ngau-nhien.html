@@ -396,6 +396,19 @@ body.nopy rt{visibility:hidden}
 @media(max-width:620px){.backbtn{font-size:14px;padding:8px 15px}}
 @media print{.navrow,.back-note{display:none}}
 </style>
+<style id="gy-fit-css">
+@media(max-width:600px){
+  .banner .b2,.gy-banner .b2{display:none!important}
+  header.banner,div.banner,.gy-banner{flex-wrap:nowrap!important;padding-left:10px!important;padding-right:10px!important;padding-top:8px!important;padding-bottom:8px!important;gap:10px!important;min-height:0!important}
+  header.banner img,div.banner>img,.gy-banner img,.banner a.ve img{width:40px!important;height:40px!important}
+  .banner .b1,.gy-banner .b1{font-size:14.5px;line-height:1.25!important;margin:0!important;white-space:nowrap}
+  .banner>div,.gy-banner>div{min-width:0!important;flex:1 1 auto!important}
+  .banner .pybtn{padding:7px 9px!important;font-size:12px!important;flex:none!important;margin-left:auto}
+  .gy-banner a.gy-lui,.banner a.lui-chu{flex:none!important;margin-left:auto;font-size:0!important;width:34px;height:34px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:50%!important}
+  .gy-banner a.gy-lui::before,.banner a.lui-chu::before{content:'←';font-size:17px;line-height:1;font-weight:700}
+}
+.gy-fit{display:inline-block;max-width:100%;vertical-align:top}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -779,6 +792,64 @@ gyEnhance();
 (function(){
   let t = null;
   new MutationObserver(() => { clearTimeout(t); t = setTimeout(gyEnhance, 60); }).observe(document.body, { childList:true, subtree:true });
+})();
+</script>
+<script id="gy-fit-js">
+(function(){
+  function hs(){return [].slice.call(document.querySelectorAll('h1')).filter(function(h){return !h.closest('header,.banner,.gy-banner')&&h.offsetParent!==null})}
+  function boc(h){
+    var s=h.querySelector(':scope>.gy-fit'); if(s) return s;
+    s=document.createElement('span'); s.className='gy-fit';
+    while(h.firstChild) s.appendChild(h.firstChild); h.appendChild(s); return s;
+  }
+  function gach(h,s){
+    var b=h.querySelector('br.gy-br'); if(b) return b;
+    var tw=document.createTreeWalker(s,NodeFilter.SHOW_TEXT,null), n;
+    while((n=tw.nextNode())){
+      if(n.parentNode.closest('rt')) continue;
+      var i=n.data.indexOf('：'); if(i<0) i=n.data.indexOf(':');
+      if(i>=0){ var sau=n.splitText(i+1); b=document.createElement('br'); b.className='gy-br'; b.style.display='none'; sau.parentNode.insertBefore(b,sau); return b; }
+    }
+    return null;
+  }
+  function fit(h){
+    var s=boc(h);
+    h.style.fontSize=''; s.style.maxWidth=''; s.style.whiteSpace='';
+    var W=h.clientWidth-parseFloat(getComputedStyle(h).paddingLeft)-parseFloat(getComputedStyle(h).paddingRight);
+    if(!W) return;
+    var br=gach(h,s); if(br) br.style.display='none';
+    var f0=parseFloat(getComputedStyle(h).fontSize), fMin=Math.max(18,f0*0.6);
+    s.style.whiteSpace='nowrap'; var w=s.scrollWidth; s.style.whiteSpace='';
+    if(w<=W+1) return;                                   /* vừa 1 dòng */
+    var f=Math.floor(f0*W/w*0.98);
+    if(f>=fMin){ h.style.fontSize=f+'px'; return; }       /* thu nhỏ cho vừa 1 dòng */
+    if(br){                                              /* 2 dòng: ngắt ngay sau dấu ： */
+      br.style.display=''; s.style.whiteSpace='nowrap'; w=s.scrollWidth;
+      f=Math.min(f0,Math.floor(f0*W/w*0.98));
+      if(f>=fMin){ h.style.fontSize=f+'px'; return; }
+      s.style.whiteSpace=''; br.style.display='none';
+    }
+    h.style.fontSize=Math.round(fMin)+'px';
+    /* 2 dòng trở lên: chia đều các dòng, không để 1–2 chữ rớt xuống */
+    var H=s.offsetHeight, lo=W/2, hi=W;
+    while(hi-lo>4){ var m=(lo+hi)/2; s.style.maxWidth=m+'px'; if(s.offsetHeight>H) lo=m; else hi=m; }
+    s.style.maxWidth=Math.ceil(hi)+2+'px';
+  }
+  function tenGon(){
+    document.querySelectorAll('.banner .b1,.gy-banner .b1').forEach(function(b){
+      b.style.fontSize=''; b.style.whiteSpace='';
+      if(window.innerWidth>600) return;
+      var f=parseFloat(getComputedStyle(b).fontSize);
+      while(b.scrollWidth>b.clientWidth+1&&f>12){ f-=0.5; b.style.setProperty('font-size',f+'px','important'); }
+      if(b.scrollWidth>b.clientWidth+1) b.style.whiteSpace='normal';
+    });
+  }
+  function chay(){ tenGon(); hs().forEach(fit); }
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(chay,150)});
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',chay); else chay();
+  window.addEventListener('load',chay);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(chay);
+  document.addEventListener('click',function(e){ if(e.target.closest('button')) setTimeout(chay,60); });
 })();
 </script>
 </body>
