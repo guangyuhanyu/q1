@@ -1147,39 +1147,43 @@ gyEnhance();
 <script>
 window.BAI_NOI = {
   sach: 'Q1', bai: 1, tieuDe: 'Bài 1: 你好！',
-  tranh_huongdan: 'Nhìn tranh, nói câu chào hỏi phù hợp với tình huống (nói cả lời của 2 người). Bấm <b>💡 Gợi ý từ</b> nếu chưa nhớ, <b>🧭 Dàn bài</b> để biết nói theo thứ tự nào. Chuẩn bị xong bấm <b>🎙 Ghi âm</b>.',
+  tranh_huongdan: 'Nhìn tranh, bạn đóng vai một người trong tranh và nói câu chào hỏi phù hợp với tình huống. Bấm <b>💡 Gợi ý từ</b> nếu chưa nhớ, <b>🧭 Dàn bài</b> để biết nói theo thứ tự nào. Chuẩn bị xong bấm <b>🎙 Ghi âm</b>.',
   tranh: [
     {
       ten: 'Vào lớp', anh: 'luyen-noi/q1-b1-tranh1.jpg', max: 40,
       moTa: 'Một học viên đứng ở cửa lớp chào thầy giáo; thầy giáo mỉm cười, đưa tay mời vào và chỉ ghế mời ngồi.',
-      yeuCau: 'Học viên chào thầy, thầy mời vào lớp, mời ngồi, học viên cảm ơn.',
+      yeuCau: 'Bạn là học viên đến lớp: chào thầy, được thầy mời vào, mời ngồi thì cảm ơn.',
       tu: [['老师', 'lǎoshī', 'thầy/cô giáo'], ['好', 'hǎo', 'khỏe, tốt'], ['您', 'nín', 'ngài (kính trọng)'], ['请', 'qǐng', 'mời'], ['进', 'jìn', 'vào'], ['坐', 'zuò', 'ngồi'], ['谢谢', 'xièxie', 'cảm ơn']],
+      vai: 'học viên',
       dan: [
-        ['Học viên chào thầy', '______好！', '______ hǎo!'],
-        ['Thầy chào lại', '______好！', '______ hǎo!'],
-        ['Thầy mời vào, mời ngồi', '请______！请______！', 'Qǐng ______! Qǐng ______!'],
-        ['Học viên cảm ơn', '______！', '______!']
+        ['Bạn chào thầy', '______好！', '______ hǎo!'],
+        ['Thầy chào lại', '你好！', 'Nǐ hǎo!', 'k'],
+        ['Thầy mời vào, mời ngồi', '请进！请坐！', 'Qǐng jìn! Qǐng zuò!', 'k'],
+        ['Bạn cảm ơn', '______！', '______!']
       ]
     },
     {
       ten: 'Xin lỗi – Không sao', anh: 'luyen-noi/q1-b1-tranh2.jpg', max: 30,
       moTa: 'Trong hành lang, một bạn vô ý va vào một bạn khác làm rơi sách; bạn va vào cúi đầu xin lỗi, bạn kia xua tay cười.',
-      yeuCau: 'Một bạn xin lỗi, bạn kia trả lời "không sao".',
+      yeuCau: 'Bạn là chàng trai lỡ va vào bạn nữ làm rơi sách: xin lỗi, nghe bạn ấy đáp rồi chào hỏi lại.',
       tu: [['对不起', 'duìbuqǐ', 'xin lỗi'], ['没关系', 'méi guānxi', 'không sao'], ['你好', 'nǐ hǎo', 'xin chào']],
+      vai: 'chàng trai',
       dan: [
-        ['Bạn va vào xin lỗi', '______！', '______!'],
-        ['Bạn kia đáp lại', '______。', '______.']
+        ['Bạn xin lỗi', '______！', '______!'],
+        ['Bạn nữ đáp', '没关系。', 'Méi guānxi.', 'k'],
+        ['Bạn chào lại cho thân thiện', '______！', '______!']
       ]
     },
     {
       ten: 'Cảm ơn – Không có gì', anh: 'luyen-noi/q1-b1-tranh3.jpg', max: 30,
       moTa: 'Một bạn đưa cây bút cho bạn ngồi bên cạnh; bạn nhận bút cảm ơn, rồi hai bạn vẫy tay tạm biệt.',
-      yeuCau: 'Một bạn cảm ơn, bạn kia trả lời "không có gì"; sau đó hai bạn chào tạm biệt.',
+      yeuCau: 'Bạn là chàng trai được bạn nữ đưa bút: cảm ơn, nghe bạn ấy đáp, cuối giờ chào tạm biệt.',
       tu: [['谢谢', 'xièxie', 'cảm ơn'], ['不客气', 'bú kèqi', 'đừng khách sáo'], ['再见', 'zàijiàn', 'tạm biệt']],
+      vai: 'chàng trai nhận bút',
       dan: [
-        ['Bạn nhận bút cảm ơn', '______！', '______!'],
-        ['Bạn kia đáp lại', '______。', '______.'],
-        ['Hai bạn tạm biệt', '______！', '______!']
+        ['Bạn cảm ơn', '______！', '______!'],
+        ['Bạn nữ đáp', '不客气。', 'Bú kèqi.', 'k'],
+        ['Cuối giờ, bạn chào tạm biệt', '______！', '______!']
       ]
     },
     {
@@ -1221,7 +1225,6 @@ window.BAI_NOI = {
     }
   ]
 };
-
 (function(){
   var qc=document.getElementById('quizContent'), tn=document.getElementById('tabNoi');
   function mo(t){
@@ -1234,6 +1237,6 @@ window.BAI_NOI = {
   if(/noi/.test(location.hash))mo('noi');
 })();
 </script>
-<script src="../lop/noi/luyen-noi.js?v=3"></script>
+<script src="../lop/noi/luyen-noi.js?v=5"></script>
 </body>
 </html>
