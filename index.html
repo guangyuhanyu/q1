@@ -209,6 +209,11 @@ footer.gyf .gyf-in{padding-top:14px!important;padding-bottom:16px!important}
         <span class="mtext"><div class="mtitle">Ôn tập tổng hợp</div><div class="msub">Từ vựng, ngữ pháp, luyện tập và khẩu ngữ · Bài 1–15</div></span>
         <span class="marrow">›</span>
       </a>
+      <a class="mcard" id="mcKiemTra" href="kiem-tra-cuoi-quyen.html" data-unit="T1_15">
+        <span class="micon">考</span>
+        <span class="mtext"><div class="mtitle">Kiểm tra cuối quyển</div><div class="msub">Đề thi thử 45 phút · máy chấm điểm · Bài 1–15</div></span>
+        <span class="marrow">›</span>
+      </a>
     </div>
   </div></div>
 
@@ -286,8 +291,8 @@ function applyLocks(){
     a.classList.toggle('locked', !open);
     a.querySelector('.row-arrow').textContent = open ? '›' : '🔒';
   });
-  var oc = document.getElementById('mcOnTap');
-  if(oc){ var o = unitOpen(oc.dataset.unit); oc.classList.toggle('locked', !o); oc.querySelector('.marrow').textContent = o ? '›' : '🔒'; }
+  ['mcOnTap','mcKiemTra'].forEach(function(id){ var oc = document.getElementById(id);
+  if(oc){ var o = unitOpen(oc.dataset.unit); oc.classList.toggle('locked', !o); oc.querySelector('.marrow').textContent = o ? '›' : '🔒'; } });
   renderBox();
 }
 var toastT = null;
