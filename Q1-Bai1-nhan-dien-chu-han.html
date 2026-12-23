@@ -134,7 +134,20 @@ let lastPos=-1;function mix(o){let r,n=0;do{r=shuffle(o);n++}while(r.findIndex(x
 const V=Object.fromEntries(D.vocab.map(v=>[v[0],v]));
 let zv=null;function pick(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices();zv=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}
 if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick}
-function say(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[AB]：/g,""));u.lang="zh-CN";if(zv)u.voice=zv;u.rate=.8;speechSynthesis.speak(u)}
+/* Giọng AI: tra file mp3 theo chữ; thiếu file hoặc lỗi thì dùng giọng máy */
+const ND_AUD={"你好":"audio/nd-001.mp3","你":"audio/nd-002.mp3","好":"audio/nd-003.mp3","您":"audio/nd-004.mp3","你们":"audio/nd-005.mp3","老师":"audio/nd-006.mp3","谢谢":"audio/nd-007.mp3","不客气":"audio/nd-008.mp3","不":"audio/nd-009.mp3","客气":"audio/nd-010.mp3","对不起":"audio/nd-011.mp3","没关系":"audio/nd-012.mp3","再见":"audio/nd-013.mp3","请":"audio/nd-014.mp3","进":"audio/nd-015.mp3","坐":"audio/nd-016.mp3","听":"audio/nd-017.mp3","说":"audio/nd-018.mp3","读":"audio/nd-019.mp3","写":"audio/nd-020.mp3","们":"audio/nd-021.mp3","谢":"audio/nd-022.mp3","请进":"audio/nd-023.mp3","我们":"audio/nd-024.mp3","清":"audio/nd-025.mp3","您好":"audio/nd-026.mp3","对不起！，没关系。":"audio/nd-cau-01.mp3","谢谢老师！，不客气。":"audio/nd-cau-02.mp3","请进！请坐！":"audio/nd-cau-03.mp3"}; let ndA=null;
+function ndNorm(t){return String(t).replace(/[AB]：/g,"").replace(/\s+/g,"")}
+function say(t){
+  if(ndA){try{ndA.pause()}catch(e){} ndA=null}
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  const f=ND_AUD[ndNorm(t)];
+  if(!f){sayTTS(t);return}
+  const a=new Audio(f); ndA=a;
+  const bad=()=>{if(ndA===a){ndA=null;sayTTS(t)}};
+  a.addEventListener("error",bad);
+  const p=a.play(); if(p&&p.catch)p.catch(bad);
+}
+function sayTTS(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[AB]：/g,""));u.lang="zh-CN";if(zv)u.voice=zv;u.rate=.8;speechSynthesis.speak(u)}
 const KIND={lr:"trái – phải",tb:"trên – dưới",bl:"nửa bao (trái – dưới)",tl:"nửa bao (trên – trái)",full:"bao kín"};
 const hz=t=>`<span class="hz">${t}</span>`;
 const info=(h,p,m)=>{const v=V[h];p=p||(v&&v[1])||"";m=m||(v&&v[2])||"";return `${hz(h)}${p?` <span class="pyf">${p}</span>`:""}${m?` · <span class="vif">${m}</span>`:""}`};
