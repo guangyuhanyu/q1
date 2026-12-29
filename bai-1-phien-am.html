@@ -404,7 +404,7 @@ font-family:"Be Vietnam Pro",var(--hz);font-size:26px;line-height:1.75;-webkit-t
 </script>
 <script src="/tai-nguyen/js/gy-thay.js?v=1" defer></script>
 
-<!-- GY-DAPAN v1 · nút xem đáp án từng câu (dữ liệu ở #gy-dapan-data) -->
+<!-- GY-DAPAN v1 · nút xem đáp án từng câu · chỉ máy giáo viên (dữ liệu ở #gy-dapan-data) -->
 <style id="gy-dapan-css">
 .lesson .gyA{display:none;color:#1f7a4c;font-weight:600;border-bottom:1.5px dashed rgba(31,122,76,.55);padding:0 .1em;margin:0 .1em}
 .lesson .gyShow .blank{display:none}
@@ -432,6 +432,9 @@ font-family:"Be Vietnam Pro",var(--hz);font-size:26px;line-height:1.75;-webkit-t
 <script id="gy-dapan-run">
 (function(){
 function run(){
+ /* chỉ hiện trên máy Thầy (đã mở 1 lần với ?gv=1) */
+ var T=false;try{var q=location.search.match(/[?&]gv=([01])/);if(q)localStorage.setItem('gy-teacher',q[1]);T=localStorage.getItem('gy-teacher')==='1';}catch(e){}
+ if(!T)return;
  var L=document.querySelector('.lesson')||document.body,el=document.getElementById('gy-dapan-data');if(!el||L.__gyDA)return;L.__gyDA=1;
  var D;try{D=JSON.parse(el.textContent);}catch(e){return;}
  var h2s=[].slice.call(L.querySelectorAll('h2')),start=null;
