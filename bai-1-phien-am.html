@@ -406,27 +406,28 @@ font-family:"Be Vietnam Pro",var(--hz);font-size:26px;line-height:1.75;-webkit-t
 
 <!-- GY-DAPAN v1 · nút xem đáp án từng câu · chỉ máy giáo viên (dữ liệu ở #gy-dapan-data) -->
 <style id="gy-dapan-css">
-.lesson .gyA{display:none;color:#1f7a4c;font-weight:600;border-bottom:1.5px dashed rgba(31,122,76,.55);padding:0 .1em;margin:0 .1em}
+/* màu lấy theo bảng màu của trang (biến --plum, --plum2, --line…), không có thì dùng màu mặc định */
+.lesson{--daC:var(--plum,#2a5d76);--daA:var(--plum2,#3f6b52);--daL:var(--line,#e0cba4);--daBg:rgba(253,248,236,.95)}
+.lesson .gyA{display:none;color:var(--daA);font-weight:600;border-bottom:1.5px dashed var(--daA);padding:0 .1em;margin:0 .1em}
 .lesson .gyShow .blank{display:none}
 .lesson .gyShow .gyA{display:inline}
-.lesson .gyAN{display:none;margin:.35em 0 .1em;padding:.3em .55em;border-left:3px solid #1f7a4c;background:rgba(232,244,236,.75);border-radius:0 8px 8px 0;color:#1d4d33;line-height:2.1}
+.lesson .gyAN{display:none;margin:.35em 0 .1em;padding:.3em .55em;border-left:3px solid var(--daA);background:var(--stripe,#f6ead3);border-radius:0 8px 8px 0;color:var(--ink,#2c241f);line-height:2.1}
 .lesson .gyShow>.gyAN,.lesson .gyShow .gyAN{display:block}
-.lesson .gyAN .lb,.lesson .gyAG .lb{font:600 .5em/1.4 var(--vi,"Be Vietnam Pro"),system-ui,sans-serif;color:#1f7a4c;display:block;letter-spacing:.02em}
-.lesson .gyAG{display:none;margin:.5em 0 .8em;padding:.45em .8em;border:1.5px dashed #8fbfa3;background:rgba(240,248,243,.85);border-radius:12px;color:#1d4d33;line-height:2.1}
+.lesson .gyAN .lb,.lesson .gyAG .lb{font:600 .5em/1.4 var(--vi,"Be Vietnam Pro"),system-ui,sans-serif;color:var(--daC);display:block;letter-spacing:.02em}
+.lesson .gyAG{display:none;margin:.5em 0 .8em;padding:.45em .8em;border:1.5px dashed var(--daL);background:var(--daBg);border-radius:12px;color:var(--ink,#2c241f);line-height:2.1}
 .lesson .gyAG.gyShow{display:block}
 .lesson .gyAG p{margin:.15em 0}
-.lesson .gyB{font:600 13px/1 "Be Vietnam Pro",system-ui,sans-serif;color:#1f7a4c;background:#fff;border:1.5px solid #9cc9ad;border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap;vertical-align:middle;-webkit-user-select:none;user-select:none}
-.lesson .gyB:hover{background:#e8f4ec}
-.lesson .gyB.on{background:#1f7a4c;border-color:#1f7a4c;color:#fff}
-.lesson .pc.gyU{position:relative;padding-right:2.6em}
-.lesson .gyB.st{font-size:20px;line-height:1;padding:3px 7px 4px;color:#d89b12;border-color:#ecd08a;background:#fffdf5}
-.lesson .gyB.st.on{background:#f6c445;border-color:#e0a81e;color:#fff}
+.lesson .gyB{font:600 13px/1 "Be Vietnam Pro",system-ui,sans-serif;color:var(--daC);background:var(--daBg);border:1.5px solid var(--daL);border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap;vertical-align:middle;-webkit-user-select:none;user-select:none}
+.lesson .gyB:hover{border-color:var(--daC)}
+.lesson .gyB.on{background:var(--daC);border-color:var(--daC);color:#fffdf7}
+.lesson .gyB.st{font-size:19px;line-height:1;padding:3px 7px 4px}
 .lesson .pc>.gyB{position:absolute;top:.35em;right:.35em}
+.lesson .pc.gyU{position:relative;padding-right:2.6em}
 .lesson .gyBR{display:flex;justify-content:flex-end;margin:.2em 0 .5em}
 .lesson h3 .gyB{margin-left:.6em;font-size:12px}
 .lesson p>.gyB{margin-left:.5em}
 /* chữ Việt trong đáp án nhỏ lại */
-.lesson .gyVi{font:500 .56em/1.6 var(--vi,"Be Vietnam Pro"),system-ui,sans-serif;color:#2f5d45}
+.lesson .gyVi{font:500 .56em/1.6 var(--vi,"Be Vietnam Pro"),system-ui,sans-serif;color:var(--ink,#2c241f);opacity:.85}
 @media print{.lesson .gyB{display:none!important}}
 </style>
 <script id="gy-dapan-run">
