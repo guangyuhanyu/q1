@@ -403,4 +403,68 @@ font-family:"Be Vietnam Pro",var(--hz);font-size:26px;line-height:1.75;-webkit-t
 })();
 </script>
 <script src="/tai-nguyen/js/gy-thay.js?v=1" defer></script>
+
+<!-- GY-DAPAN v1 · nút xem đáp án từng câu (dữ liệu ở #gy-dapan-data) -->
+<style id="gy-dapan-css">
+.lesson .gyA{display:none;color:#1f7a4c;font-weight:600;border-bottom:1.5px dashed rgba(31,122,76,.55);padding:0 .1em;margin:0 .1em}
+.lesson .gyShow .blank{display:none}
+.lesson .gyShow .gyA{display:inline}
+.lesson .gyAN{display:none;margin:.35em 0 .1em;padding:.3em .55em;border-left:3px solid #1f7a4c;background:rgba(232,244,236,.75);border-radius:0 8px 8px 0;color:#1d4d33;line-height:2.1}
+.lesson .gyShow>.gyAN,.lesson .gyShow .gyAN{display:block}
+.lesson .gyAN .lb,.lesson .gyAG .lb{font:600 .5em/1.4 var(--vi,"Be Vietnam Pro"),system-ui,sans-serif;color:#1f7a4c;display:block;letter-spacing:.02em}
+.lesson .gyAG{display:none;margin:.5em 0 .8em;padding:.45em .8em;border:1.5px dashed #8fbfa3;background:rgba(240,248,243,.85);border-radius:12px;color:#1d4d33;line-height:2.1}
+.lesson .gyAG.gyShow{display:block}
+.lesson .gyAG p{margin:.15em 0}
+.lesson .gyB{font:600 13px/1 "Be Vietnam Pro",system-ui,sans-serif;color:#1f7a4c;background:#fff;border:1.5px solid #9cc9ad;border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap;vertical-align:middle;-webkit-user-select:none;user-select:none}
+.lesson .gyB:hover{background:#e8f4ec}
+.lesson .gyB.on{background:#1f7a4c;border-color:#1f7a4c;color:#fff}
+.lesson .pc.gyU{position:relative;padding-right:2.6em}
+.lesson .gyB.st{font-size:20px;line-height:1;padding:3px 7px 4px;color:#d89b12;border-color:#ecd08a;background:#fffdf5}
+.lesson .gyB.st.on{background:#f6c445;border-color:#e0a81e;color:#fff}
+.lesson .pc>.gyB{position:absolute;top:.35em;right:.35em}
+.lesson .gyBR{display:flex;justify-content:flex-end;margin:.2em 0 .5em}
+.lesson h3 .gyB{margin-left:.6em;font-size:12px}
+.lesson p>.gyB{margin-left:.5em}
+/* chữ Việt trong đáp án nhỏ lại */
+.lesson .gyVi{font:500 .56em/1.6 var(--vi,"Be Vietnam Pro"),system-ui,sans-serif;color:#2f5d45}
+@media print{.lesson .gyB{display:none!important}}
+</style>
+<script id="gy-dapan-run">
+(function(){
+function run(){
+ var L=document.querySelector('.lesson')||document.body,el=document.getElementById('gy-dapan-data');if(!el||L.__gyDA)return;L.__gyDA=1;
+ var D;try{D=JSON.parse(el.textContent);}catch(e){return;}
+ var h2s=[].slice.call(L.querySelectorAll('h2')),start=null;
+ for(var i=0;i<h2s.length;i++){if(/练/.test(h2s[i].textContent.replace(/[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü\s]/gi,''))){start=h2s[i];break;}}
+ if(!start)return;
+ var all=[].slice.call(L.querySelectorAll('h2,h3')),secs=[],on=false;
+ all.forEach(function(h){if(h===start)on=true;if(on&&h.tagName==='H3')secs.push(h);});
+ function nodesOf(h){var a=[],n=h.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)&&!(n.classList&&n.classList.contains('gy-next'))){a.push(n);n=n.nextElementSibling;}return a;}
+ function btn(txt,cls){var b=document.createElement('button');b.type='button';b.className='gyB'+(cls?' '+cls:'');b.textContent=txt;return b;}
+ function bind(b,u,txt){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var s=!u.classList.contains('gyShow');u.classList.toggle('gyShow',s);b.classList.toggle('on',s);b.textContent=s?(txt==='☆'?'★':'★ '+txt.replace(/^☆ /,'')):txt;});}
+ secs.forEach(function(h,k){
+  var d=D.s&&D.s[k];if(!d)return;
+  var ns=nodesOf(h),units=[],bl=[];
+  ns.forEach(function(n){[].push.apply(bl,n.querySelectorAll('.blank'));});
+  (d.b||[]).forEach(function(a,i){var x=bl[i];if(!x||!a)return;var s=document.createElement('span');s.className='gyA';s.innerHTML=a;x.parentNode.insertBefore(s,x.nextSibling);
+   var u=x.closest('.pc')||x.closest('table')||x.closest('p')||x.parentNode;if(units.indexOf(u)<0)units.push(u);});
+  if(d.c){var cards=[];ns.forEach(function(n){if(n.classList.contains('pc'))cards.push(n);[].push.apply(cards,n.querySelectorAll('.pc'));});
+   Object.keys(d.c).forEach(function(ci){var c=cards[+ci-1];if(!c)return;var box=document.createElement('div');box.className='gyAN';box.innerHTML=(d.cl?'<span class="lb">'+d.cl+'</span>':'')+d.c[ci].join('<br>');c.appendChild(box);if(units.indexOf(c)<0)units.push(c);});}
+  units.forEach(function(u){var b=btn('☆','st');b.title='Xem đáp án';bind(b,u,'☆');
+   if(u.classList.contains('pc')){u.classList.add('gyU');u.appendChild(b);}
+   else if(u.tagName==='TABLE'){var r=document.createElement('div');r.className='gyBR';r.appendChild(b);var w=u.closest('.tbw')||u;w.parentNode.insertBefore(r,w.nextSibling);}
+   else u.appendChild(b);});
+  var g=null;
+  if(d.g&&d.g.length){g=document.createElement('div');g.className='gyAG';g.innerHTML='<span class="lb">'+(d.gl||'Gợi ý trả lời')+'</span>'+d.g.map(function(x){return '<p>'+x+'</p>';}).join('');
+   var pn=ns;if(d.to&&secs[k+d.to]){var n2=nodesOf(secs[k+d.to]);pn=n2.length?n2:[secs[k+d.to]];}var last=pn.length?pn[pn.length-1]:h;last.parentNode.insertBefore(g,last.nextSibling);var gt='☆ '+(d.gl||'Gợi ý');var gb=btn(gt);bind(gb,g,gt);h.appendChild(gb);}
+  if(units.length>1){var ab=btn('☆ Tất cả');ab.title='Hiện / ẩn tất cả đáp án phần này';ab.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var s=!ab.classList.contains('on');ab.classList.toggle('on',s);ab.textContent=s?'★ Tất cả':'☆ Tất cả';
+    units.forEach(function(u){u.classList.toggle('gyShow',s);var b=u.classList.contains('pc')?u.querySelector(':scope>.gyB'):(u.tagName==='TABLE'?(u.closest('.tbw')||u).nextElementSibling.querySelector('.gyB'):u.querySelector(':scope>.gyB'));if(b){b.classList.toggle('on',s);b.textContent=s?'★':'☆';}});});
+   h.appendChild(ab);}
+ });
+ try{if(window.lessonRuntimeFit)lessonRuntimeFit(L);}catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0);});else setTimeout(run,0);
+})();
+</script>
+<script type="application/json" id="gy-dapan-data">{"v": 1, "s": [{"b": ["\u003cruby>你\u003crt>nǐ\u003c/rt>\u003c/ruby>\u003cruby>好\u003crt>hǎo\u003c/rt>\u003c/ruby>", "\u003cruby>谢\u003crt>xiè\u003c/rt>\u003c/ruby>\u003cruby>谢\u003crt>xie\u003c/rt>\u003c/ruby>", "\u003cruby>没\u003crt>méi\u003c/rt>\u003c/ruby>\u003cruby>关\u003crt>guān\u003c/rt>\u003c/ruby>\u003cruby>系\u003crt>xi\u003c/rt>\u003c/ruby>", "\u003cruby>您\u003crt>nín\u003c/rt>\u003c/ruby>\u003cruby>好\u003crt>hǎo\u003c/rt>\u003c/ruby>", "\u003cruby>对\u003crt>duì\u003c/rt>\u003c/ruby>\u003cruby>不\u003crt>bù\u003c/rt>\u003c/ruby>\u003cruby>起\u003crt>qǐ\u003c/rt>\u003c/ruby>", "\u003cruby>你\u003crt>nǐ\u003c/rt>\u003c/ruby>\u003cruby>们\u003crt>men\u003c/rt>\u003c/ruby>\u003cruby>好\u003crt>hǎo\u003c/rt>\u003c/ruby>", "\u003cruby>老\u003crt>lǎo\u003c/rt>\u003c/ruby>\u003cruby>师\u003crt>shī\u003c/rt>\u003c/ruby>\u003cruby>再\u003crt>zài\u003c/rt>\u003c/ruby>\u003cruby>见\u003crt>jiàn\u003c/rt>\u003c/ruby>", "\u003cruby>再\u003crt>zài\u003c/rt>\u003c/ruby>\u003cruby>见\u003crt>jiàn\u003c/rt>\u003c/ruby>", "\u003cruby>请\u003crt>qǐng\u003c/rt>\u003c/ruby>\u003cruby>进\u003crt>jìn\u003c/rt>\u003c/ruby>", "\u003cruby>请\u003crt>qǐng\u003c/rt>\u003c/ruby>\u003cruby>坐\u003crt>zuò\u003c/rt>\u003c/ruby>"]}, {"b": ["\u003cruby>听\u003crt>tīng\u003c/rt>\u003c/ruby>", "\u003cruby>说\u003crt>shuō\u003c/rt>\u003c/ruby>", "\u003cruby>读\u003crt>dú\u003c/rt>\u003c/ruby>", "\u003cruby>写\u003crt>xiě\u003c/rt>\u003c/ruby>"]}]}</script>
 </body></html>
